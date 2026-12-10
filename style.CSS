@@ -99,3 +99,15 @@ footer {
 .dark {
   background-color: #0f172a;
 }
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.dark .hero {
+  background-color: #1e293b;
+  color: white;
+}
+.dark h1 {
+  color: #93c5fd;
+}
