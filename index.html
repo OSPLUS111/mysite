@@ -61,5 +61,15 @@
 
   <p id="msg"></p>
   <button onclick="document.getElementById('msg').textContent = 'اتغير بJavaScript!'">Click me</button>
+    <script>
+    function toggleDark(btn) {
+      document.body.classList.toggle('dark');
+      if (document.body.classList.contains('dark')) {
+        btn.textContent = 'Light mode';
+      } else {
+        btn.textContent = 'Dark mode';
+      }
+    }
+  </script>
   </body>
 </html>
