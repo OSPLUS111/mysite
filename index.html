@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ar">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="My First Page">
-    <meta name="author" content="Osama">
-    <title>My First Page</title>
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="My First Page">
+  <meta name="author" content="Osama">
+  <title>My First Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
   <nav>
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
@@ -37,6 +37,11 @@
   </div>
 
   <div class="hero">
+    <h2>My Projects</h2>
+    <ul id="projects"></ul>
+  </div>
+
+  <div class="hero">
     <h2>من انت؟</h2>
     <input id="nameInput" placeholder="اكتب اسمك">
     <button onclick="greet()">قول أهلاً</button>
@@ -48,6 +53,19 @@
   </footer>
 
   <script>
+    var projects = [
+      'My first website (this page)',
+      'About page',
+      'Contact page',
+      'Dark mode with JavaScript'
+    ];
+
+    for (var i = 0; i < projects.length; i++) {
+      var item = document.createElement('li');
+      item.textContent = projects[i];
+      document.getElementById('projects').appendChild(item);
+    }
+
     function toggleDark(btn) {
       document.body.classList.toggle('dark');
       if (document.body.classList.contains('dark')) {
@@ -69,5 +87,5 @@
       document.querySelector('nav button').textContent = 'Light mode';
     }
   </script>
-  </body>
+</body>
 </html>
