@@ -2,39 +2,20 @@
 <html lang="ar">
   <head>
     <meta charset="utf-8">
-    <!--
-      charset: ترميز الحروف.
-      من غيره العربي بيظهر رموز غريبة.
-    -->
-
-    <!--
-      viewport: إعدادات العرض على الموبايل.
-      بيخلي عرض الصفحة يساوي عرض الشاشة.
-    -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!--
-      description: وصف الصفحة.
-      جوجل بيعرضه تحت عنوانك في نتايج البحث.
-    -->
     <meta name="description" content="My First Page">
-
-    <!--
-      author: اسم صاحب الصفحة.
-      بيوثّق مين عمل الصفحة.
-    -->
     <meta name="author" content="Osama">
-
     <title>My First Page</title>
-    <link rel="stylesheet"href="style.css">
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-<nav>
+  <nav>
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
     <button onclick="toggleDark(this)">Dark mode</button>
   </nav>
+
   <div class="hero">
     <h1>My First Page</h1>
     <p class="intro">This is My First Page, Welcome</p>
@@ -45,19 +26,28 @@
     <a href="contact.html" class="btn">Contact me</a>
     <a href="https://google.com">Go to Google</a>
   </div>
-<div class="hero">
+
+  <div class="hero">
+    <h2>My Skills</h2>
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+    </ul>
+  </div>
+
+  <div class="hero">
     <h2>من انت؟</h2>
     <input id="nameInput" placeholder="اكتب اسمك">
     <button onclick="greet()">قول أهلاً</button>
     <p id="greetMsg"></p>
   </div>
+
   <footer>
     <p>Made by OS - My first website</p>
   </footer>
 
-  <p id="msg"></p>
-  <button onclick="document.getElementById('msg').textContent = 'اتغير بJavaScript!'">Click me</button>
-   <script>
+  <script>
     function toggleDark(btn) {
       document.body.classList.toggle('dark');
       if (document.body.classList.contains('dark')) {
