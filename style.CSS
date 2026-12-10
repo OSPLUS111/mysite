@@ -1,0 +1,95 @@
+
+h1 {
+  color: #1e3a8a;
+  text-align: center;
+}
+
+.intro {
+  color: darkblue;
+  font-size: 20px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: underline;
+  padding: 20px;
+  border: 2px solid black;
+  margin: 30px;
+} .intro:hover {
+  border-color: red;
+  background-color: #eaf0ff;
+}
+img {
+  width: 300px;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto;
+}
+body {
+  background-color: #c7dcff;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  padding: 40px;
+}
+a {
+  color: #1a3fa0;
+  text-decoration: none;
+  margin-right: 15px;
+}
+nav {
+  background-color: #1a3fa0;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+nav a {
+  color: white;
+}
+.hero {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  background-color: white;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 700px;
+  margin: 30px auto;
+}
+.hero {
+  transition: transform 0.2s;
+}
+.hero:hover {
+  transform: translateY(-5px);
+}
+.btn {
+  display: inline-block;
+  background: #1e3a8a;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+}
+.btn:hover {
+  background: #0f172a;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+li {
+  margin: 8px 0;
+}
+footer {
+  text-align: center;
+  margin-top: 40px;
+  color: #4a5568;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  body {
+    padding: 16px;
+  }
+  .hero {
+    padding: 20px;
+    margin: 16px auto;
+  }
+  img {
+    width: 100%;
+  }
+}
