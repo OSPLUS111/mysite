@@ -29,11 +29,8 @@
     <link rel="stylesheet"href="style.css">
   </head>
   <body>
-  <body>
+<body>
   <nav>
-    position: sticky;
-top: 0;
-z-index: 10;
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
@@ -49,19 +46,22 @@ z-index: 10;
     <a href="contact.html" class="btn">Contact me</a>
     <a href="https://google.com">Go to Google</a>
   </div>
+
   <div class="hero">
-  <h2>My Skills</h2>
-  <ul>
-    <li>HTML</li>
-    <li>CSS</li>
-    <li>JavaScript (soon)</li>
-  </ul>
-</div>
-<footer>
-  <p>Made by OS - 2026</p>
-<p>Made by OS - My first website</p>
- <p id="msg">الكلام القديم</p>
-<button onclick="document.getElementById('msg').textContent = 'اتغير بJavaScript!'">Click me</button>
+    <h2>My Skills</h2>
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript (soon)</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>Made by OS - My first website</p>
+  </footer>
+
+  <p id="msg"></p>
+  <button onclick="document.getElementById('msg').textContent = 'اتغير بJavaScript!'">Click me</button>
   <button onclick="document.body.classList.toggle('dark')">Dark mode</button>
 </body>
   </body>
