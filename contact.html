@@ -1,16 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>About Me</title>
+  <meta charset="utf-8">
+  <title>Contact Me</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <nav>
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="contact.html">Contact</a>
-</nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <button onclick="toggleDark(this)">Dark mode</button>
+  </nav>
+
   <h1>Contact Me</h1>
-  <p>Get in touch with</p>
+  <p>Get in touch with me.</p>
+
+  <script>
+    function toggleDark(btn) {
+      document.body.classList.toggle('dark');
+      if (document.body.classList.contains('dark')) {
+        btn.textContent = 'Light mode';
+        localStorage.setItem('mode', 'dark');
+      } else {
+        btn.textContent = 'Dark mode';
+        localStorage.setItem('mode', 'light');
+      }
+    }
+
+    if (localStorage.getItem('mode') === 'dark') {
+      document.body.classList.add('dark');
+      document.querySelector('nav button').textContent = 'Light mode';
+    }
+  </script>
 </body>
 </html>
