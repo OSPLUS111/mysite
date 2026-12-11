@@ -24,16 +24,25 @@
   .thumb .letter { width: 46px; height: 46px; border-radius: 12px; background: #eaff00; color: #0d0d0d; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; }
   .info { padding: 12px 14px 16px; }
   .info b { display: block; font-size: 16px; margin-bottom: 4px; }
-  .info span { color: #eaff00; font-weight: 700; font-size: 15px; }
+  .info span { color: #eaff00; font-weight: 700; font-size: 15px; display: block; margin-bottom: 10px; }
+  .buy { display: inline-block; background: #eaff00; color: #0d0d0d; text-decoration: none; padding: 8px 18px; border-radius: 8px; font-size: 14px; font-weight: 800; }
+  .buy:hover { background: #fff; }
+  .game { transition: transform .15s, border-color .15s; }
+  .game:hover { transform: translateY(-4px); border-color: #eaff00; }
+  .setwrap { display: none; max-width: 760px; margin: 10px auto 0; padding: 0 20px; gap: 10px; align-items: center; }
+  .editing .setwrap { display: flex; }
+  .setwrap label { font-size: 14px; color: #a3a3a3; }
+  .setwrap input { flex: 1; max-width: 240px; padding: 10px 12px; border-radius: 10px; border: 1px solid #333; background: #161616; color: #f5f5f5; font-family: inherit; font-size: 15px; }
+  .setwrap button { border: none; border-radius: 10px; padding: 10px 16px; background: #eaff00; color: #0d0d0d; font-family: inherit; font-weight: 800; font-size: 14px; cursor: pointer; }
   .del { position: absolute; top: 8px; left: 8px; width: 30px; height: 30px; border-radius: 50%; border: none; background: #ef4444; color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; display: none; }
-  .edit .del { display: block; }
+  .editing .del { display: block; }
   .add { flex: 1 1 200px; border: 2px dashed #4b5563; border-radius: 16px; background: transparent; color: #9aa0c9; font-family: inherit; font-size: 15px; font-weight: 700; min-height: 170px; cursor: pointer; display: none; }
-  .edit .add { display: block; }
+  .editing .add { display: block; }
   .hint { color: #6b6b6b; font-size: 13px; margin-top: 14px; display: none; }
-  .edit .hint { display: block; }
+  .editing .hint { display: block; }
   .modal { position: fixed; inset: 0; background: rgba(0,0,0,.75); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50; }
   .modal.on { display: flex; }
-  .sheet { background: #15132a; border: 1px solid #2e2a55; border-radius: 18px; padding: 20px; width: 100%; max-width: 380px; }
+ .sheet { background: #15132a; border: 1px solid #2e2a55; border-radius: 18px; padding: 20px; width: 100%; max-width: 380px; }
   .sheet h3 { margin: 0 0 14px; font-size: 19px; }
   .sheet label { display: block; font-size: 13px; color: #9aa0c9; margin: 12px 0 6px; }
   .sheet input[type=text] { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #2e2a55; background: #0f0e1e; color: #eef1ff; font-family: inherit; font-size: 15px; }
@@ -50,11 +59,16 @@
     <div class="logo">S T R E E T</div>
     <h1>هودي وسلاسل<br>وطباعة جامدة</h1>
     <p>قطع محدودة، طباعة على مزاجك، وسلاسل إنسيال بالاسم. الأوردر كله على واتساب.</p>
-    <a class="cta" href="#">اطلب على واتساب</a>
+    <a class="cta" id="mainCta" href="#">اطلب على واتساب</a>
   </header>
 
   <div class="bar">
     <button id="editBtn">تعديل الصفحة</button>
+  </div>
+  <div class="setwrap">
+    <label>رقم واتساب المتجر</label>
+    <input type="text" id="fPhone" placeholder="201012345678">
+    <button id="savePhone">حفظ الرقم</button>
   </div>
 
   <div class="wrap" id="wrap">
@@ -62,7 +76,7 @@
     <p class="hint">التعديلات بتتحفظ على الجهاز اللي بتفتح منه الصفحة.</p>
   </div>
 
-  <footer>عينة تصميم — ياسين</footer>
+  <footer>عينة تصميم — أسامة</footer>
 
   <div class="modal" id="modal">
     <div class="sheet">
@@ -82,6 +96,21 @@
 
 <script>
 var KEY = 'shop_products_v1';
+var SETKEY = 'shop_settings_v1';
+
+function loadSettings() {
+  try { var s = localStorage.getItem(SETKEY); if (s) { return JSON.parse(s); } } catch (e) {}
+  return { phone: '201003110964' };
+}
+
+var settings = loadSettings();
+
+function digits(v) { return (v || '').replace(/[^0-9]/g, ''); }
+
+function waLink(name, price) {
+  var txt = 'السلام عليكم، عايز ' + name + (price ? ' - ' + price : '');
+  return 'https://wa.me/' + digits(settings.phone) + '?text=' + encodeURIComponent(txt);
+}
 var grid = document.getElementById('grid');
 var wrap = document.getElementById('wrap');
 var editBtn = document.getElementById('editBtn');
@@ -121,8 +150,7 @@ function render() {
     var p = products[i];
     var card = document.createElement('div');
     card.className = 'game';
-
-    var thumb = document.createElement('div');
+   var thumb = document.createElement('div');
     thumb.className = 'thumb';
     if (p.img) {
       var im = document.createElement('img');
@@ -144,6 +172,12 @@ function render() {
     sp.textContent = p.price;
     info.appendChild(b);
     info.appendChild(sp);
+    var buy = document.createElement('a');
+    buy.className = 'buy';
+    buy.href = waLink(p.name, p.price);
+    buy.target = '_blank';
+    buy.textContent = 'اطلب';
+    info.appendChild(buy);
     card.appendChild(info);
 
     var del = document.createElement('button');
@@ -198,7 +232,8 @@ function readImage(file, cb) {
   };
   r.readAsDataURL(file);
 }
- fImg.onchange = function () {
+
+fImg.onchange = function () {
   if (fImg.files && fImg.files[0]) {
     readImage(fImg.files[0], function (data) { pendingImg = data; });
   }
@@ -216,8 +251,20 @@ document.getElementById('fSave').onclick = function () {
 
 document.getElementById('fCancel').onclick = closeForm;
 
+document.getElementById('mainCta').href = waLink('قطعة', '');
+
+var fPhone = document.getElementById('fPhone');
+fPhone.value = settings.phone;
+
+document.getElementById('savePhone').onclick = function () {
+  settings.phone = digits(fPhone.value);
+  try { localStorage.setItem(SETKEY, JSON.stringify(settings)); } catch (e) {}
+  document.getElementById('mainCta').href = waLink('قطعة', '');
+  render();
+};
+
 editBtn.onclick = function () {
-  var on = wrap.classList.toggle('edit');
+  var on = document.body.classList.toggle('editing');
   editBtn.classList.toggle('on', on);
   editBtn.textContent = on ? 'خلصت التعديل' : 'تعديل الصفحة';
 };
