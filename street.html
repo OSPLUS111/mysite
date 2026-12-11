@@ -3,75 +3,226 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ستريت وير</title>
+<title>متجر هوديز وسلاسل</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; background: #0d0d0d; color: #f5f5f5; }
-  header { background: #0d0d0d; padding: 40px 24px 36px; text-align: center; border-bottom: 3px solid #eaff00; }
-  .logo { font-size: 13px; letter-spacing: 6px; color: #eaff00; margin-bottom: 14px; }
-  header h1 { margin: 0 0 10px; font-size: 44px; font-weight: 800; line-height: 1.25; }
-  header h1 span { color: #eaff00; }
-  header p { margin: 0 auto; max-width: 430px; color: #a3a3a3; font-size: 16px; line-height: 1.7; }
-  .cta { display: inline-block; margin-top: 22px; background: #eaff00; color: #0d0d0d; text-decoration: none; padding: 14px 32px; border-radius: 6px; font-size: 17px; font-weight: 800; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 30px 20px 4px; }
-  h2 { font-size: 22px; margin: 0 0 16px; font-weight: 800; }
-  h2 span { color: #eaff00; }
-  .grid { display: flex; flex-wrap: wrap; gap: 12px; }
-  .item { flex: 1 1 200px; background: #161616; border: 1px solid #262626; border-radius: 14px; overflow: hidden; }
-  .thumb img { width: 100%; height: 130px; object-fit: cover; display: block; }
-  .thumb { height: 130px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; letter-spacing: 2px; color: #0d0d0d; }
-  .item .body { padding: 12px 14px 14px; }
-  .item b { display: block; font-size: 15px; margin-bottom: 4px; }
-  .item .p { color: #eaff00; font-weight: 800; font-size: 15px; }
-  .item small { color: #8a8a8a; font-size: 12px; display: block; margin-top: 6px; }
-  .strip { background: #eaff00; color: #0d0d0d; border-radius: 14px; padding: 18px; margin-top: 6px; }
-  .strip b { display: block; font-size: 18px; margin-bottom: 8px; }
-  .strip span { font-size: 15px; line-height: 1.8; }
-  ol { padding: 0 18px 0 0; margin: 0; color: #d4d4d4; line-height: 2.1; font-size: 16px; }
-  footer { text-align: center; color: #5c5c5c; font-size: 13px; padding: 26px 20px 34px; }
+  header { background: #0d0d0d; border-bottom: 3px solid #eaff00; padding: 40px 20px 34px; text-align: center; }
+  .logo { display: inline-block; background: #eaff00; color: #0d0d0d; color: #fff; border-radius: 14px; padding: 7px 20px; font-size: 14px; font-weight: 800; letter-spacing: 1px; margin-bottom: 16px; }
+  h1 { margin: 0 0 8px; font-size: 32px; font-weight: 800; }
+  header p { margin: 0 auto; max-width: 420px; color: #a3a3a3; font-size: 16px; line-height: 1.7; }
+  .cta { display: inline-block; margin-top: 20px; background: #eaff00; color: #0d0d0d; text-decoration: none; padding: 13px 28px; border-radius: 12px; font-size: 16px; font-weight: 700; }
+  .bar { max-width: 760px; margin: 18px auto 0; padding: 0 20px; display: flex; gap: 10px; }
+  .bar button { border: none; border-radius: 10px; padding: 10px 18px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  #editBtn { background: #1f2937; color: #c7c9ee; border: 1px solid #374151; }
+  #editBtn.on { background: #eaff00; color: #0a0a14; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px 20px 30px; }
+  .games { display: flex; flex-wrap: wrap; gap: 12px; }
+  .game { position: relative; flex: 1 1 200px; background: #161616; border: 1px solid #262626; border-radius: 16px; overflow: hidden; }
+  .thumb { height: 120px; background: #101010; display: flex; align-items: center; justify-content: center; }
+  .thumb img { width: 100%; height: 120px; object-fit: cover; display: block; }
+  .thumb .letter { width: 46px; height: 46px; border-radius: 12px; background: #eaff00; color: #0d0d0d; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; }
+  .info { padding: 12px 14px 16px; }
+  .info b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .info span { color: #eaff00; font-weight: 700; font-size: 15px; }
+  .del { position: absolute; top: 8px; left: 8px; width: 30px; height: 30px; border-radius: 50%; border: none; background: #ef4444; color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; display: none; }
+  .edit .del { display: block; }
+  .add { flex: 1 1 200px; border: 2px dashed #4b5563; border-radius: 16px; background: transparent; color: #9aa0c9; font-family: inherit; font-size: 15px; font-weight: 700; min-height: 170px; cursor: pointer; display: none; }
+  .edit .add { display: block; }
+  .hint { color: #6b6b6b; font-size: 13px; margin-top: 14px; display: none; }
+  .edit .hint { display: block; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.75); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50; }
+  .modal.on { display: flex; }
+  .sheet { background: #15132a; border: 1px solid #2e2a55; border-radius: 18px; padding: 20px; width: 100%; max-width: 380px; }
+  .sheet h3 { margin: 0 0 14px; font-size: 19px; }
+  .sheet label { display: block; font-size: 13px; color: #9aa0c9; margin: 12px 0 6px; }
+  .sheet input[type=text] { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #2e2a55; background: #0f0e1e; color: #eef1ff; font-family: inherit; font-size: 15px; }
+  .sheet input[type=file] { width: 100%; color: #c7c9ee; font-size: 14px; }
+  .sheet .row { display: flex; gap: 10px; margin-top: 18px; }
+  .sheet button { flex: 1; border: none; border-radius: 10px; padding: 12px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .save { background: #22c55e; color: #fff; }
+  .cancel { background: #1f2937; color: #c7c9ee; }
+  footer { text-align: center; color: #5c5c5c; font-size: 13px; padding: 20px 20px 30px; }
 </style>
 </head>
 <body>
   <header>
     <div class="logo">S T R E E T</div>
-    <h1>هودي وسلاسل<br><span>وطباعة جامدة</span></h1>
+    <h1>هودي وسلاسل<br>وطباعة جامدة</h1>
     <p>قطع محدودة، طباعة على مزاجك، وسلاسل إنسيال بالاسم. الأوردر كله على واتساب.</p>
     <a class="cta" href="#">اطلب على واتساب</a>
   </header>
 
-  <div class="wrap">
-    <h2>الهوديز</h2>
-    <div class="grid">
-      <div class="item"><div class="thumb" style="background:#141414"><img src="hoodie-1.jpg" alt="هودي أسود أساسي"></div><div class="body"><b>هودي أسود أساسي</b><span class="p">450 جنيه</span><small>قطن تقيل — مقاسات S لحد XXL</small></div></div>
-      <div class="item"><div class="thumb" style="background:#141414"><img src="hoodie-2.jpg" alt="هودي أوفر سايز"></div><div class="body"><b>هودي أوفر سايز</b><span class="p">500 جنيه</span><small>واسع ومريح</small></div></div>
-      <div class="item"><div class="thumb" style="background:#141414"><img src="hoodie-3.jpg" alt="هودي مطبوع"></div><div class="body"><b>هودي مطبوع</b><span class="p">550 جنيه</span><small>طباعة ديزاين من اختيارك</small></div></div>
+  <div class="bar">
+    <button id="editBtn">تعديل الصفحة</button>
+  </div>
+
+  <div class="wrap" id="wrap">
+    <div class="games" id="grid"></div>
+    <p class="hint">التعديلات بتتحفظ على الجهاز اللي بتفتح منه الصفحة.</p>
+  </div>
+
+  <footer>عينة تصميم — أسامة</footer>
+
+  <div class="modal" id="modal">
+    <div class="sheet">
+      <h3>أضف قطعة</h3>
+      <label>صورة (اختياري)</label>
+      <input type="file" id="fImg" accept="image/*">
+      <label>الاسم</label>
+      <input type="text" id="fName" placeholder="مثال: هودي أسود">
+      <label>السعر</label>
+      <input type="text" id="fPrice" placeholder="مثال: 450 جنيه">
+      <div class="row">
+        <button class="save" id="fSave">حفظ</button>
+        <button class="cancel" id="fCancel">إلغاء</button>
+      </div>
     </div>
   </div>
 
-  <div class="wrap">
-    <h2>السلاسل</h2>
-    <div class="grid">
-      <div class="item"><div class="thumb" style="background:#141414"><img src="chain-1.jpg" alt="سلسلة إنسيال"></div><div class="body"><b>سلسلة إنسيال</b><span class="p">350 جنيه</span><small>بالحرف اللي تحبه</small></div></div>
-      <div class="item"><div class="thumb" style="background:#141414"><img src="chain-2.jpg" alt="سلسلة ستانلس"></div><div class="body"><b>سلسلة ستانلس</b><span class="p">400 جنيه</span><small>مش بتصدأ ولا بتغمق</small></div></div>
-    </div>
-  </div>
+<script>
+var KEY = 'shop_products_v1';
+var grid = document.getElementById('grid');
+var wrap = document.getElementById('wrap');
+var editBtn = document.getElementById('editBtn');
+var modal = document.getElementById('modal');
+var fName = document.getElementById('fName');
+var fPrice = document.getElementById('fPrice');
+var fImg = document.getElementById('fImg');
+var pendingImg = '';
 
-  <div class="wrap">
-    <h2>طباعة <span>على مزاجك</span></h2>
-    <div class="strip">
-      <b>ابعت الديزاين، وإحنا نطبعه</b>
-      <span>ابعتلنا الصورة أو الاسم على واتساب، ونعملك معاينة قبل الطباعة. الطباعة بتعيش مع الغسيل.</span>
-    </div>
-  </div>
- <div class="wrap">
-    <h2>إزاي تطلب؟</h2>
-    <ol>
-      <li>اختار القطعة والمقاس</li>
-      <li>ابعتلنا على واتساب مع المقاس والديزاين</li>
-      <li>ندفع ونجهز، والتوصيل في القاهرة والجيزة خلال يومين</li>
-    </ol>
-  </div>
+function defaults() {
+  return [
+    { name: 'هودي أسود أساسي', price: '450 جنيه', img: '' },
+    { name: 'هودي أوفر سايز', price: '500 جنيه', img: '' },
+    { name: 'هودي مطبوع', price: '550 جنيه', img: '' },
+    { name: 'سلسلة إنسيال', price: '350 جنيه', img: '' },
+    { name: 'سلسلة ستانلس', price: '400 جنيه', img: '' }
+  ];
+}
 
-  <footer>عينة تصميم — ياسين</footer>
+function load() {
+  try {
+    var s = localStorage.getItem(KEY);
+    if (s) { return JSON.parse(s); }
+  } catch (e) {}
+  return defaults();
+}
+
+var products = load();
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(products)); } catch (e) {}
+}
+
+function render() {
+  grid.innerHTML = '';
+  for (var i = 0; i < products.length; i++) {
+    var p = products[i];
+    var card = document.createElement('div');
+    card.className = 'game';
+
+    var thumb = document.createElement('div');
+    thumb.className = 'thumb';
+    if (p.img) {
+      var im = document.createElement('img');
+      im.src = p.img;
+      thumb.appendChild(im);
+    } else {
+      var l = document.createElement('div');
+      l.className = 'letter';
+      l.textContent = p.name.charAt(0);
+      thumb.appendChild(l);
+    }
+    card.appendChild(thumb);
+
+    var info = document.createElement('div');
+    info.className = 'info';
+    var b = document.createElement('b');
+    b.textContent = p.name;
+    var sp = document.createElement('span');
+    sp.textContent = p.price;
+    info.appendChild(b);
+    info.appendChild(sp);
+    card.appendChild(info);
+
+    var del = document.createElement('button');
+    del.className = 'del';
+    del.textContent = '×';
+    del.setAttribute('data-i', i);
+    del.onclick = removeProduct;
+    card.appendChild(del);
+
+    grid.appendChild(card);
+  }
+  var add = document.createElement('button');
+  add.className = 'add';
+  add.textContent = '+ إضافة قطعة';
+  add.onclick = openForm;
+  grid.appendChild(add);
+}
+
+function removeProduct() {
+  var i = Number(this.getAttribute('data-i'));
+  products.splice(i, 1);
+  save();
+  render();
+}
+
+function openForm() {
+  pendingImg = '';
+  fName.value = '';
+  fPrice.value = '';
+  fImg.value = '';
+  modal.classList.add('on');
+  fName.focus();
+}
+
+function closeForm() {
+  modal.classList.remove('on');
+}
+
+function readImage(file, cb) {
+  var r = new FileReader();
+  r.onload = function (e) {
+    var im = new Image();
+    im.onload = function () {
+      var c = document.createElement('canvas');
+      var scale = Math.min(1, 700 / Math.max(im.width, im.height));
+      c.width = Math.round(im.width * scale);
+      c.height = Math.round(im.height * scale);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      cb(c.toDataURL('image/jpeg', 0.82));
+    };
+    im.src = e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+ fImg.onchange = function () {
+  if (fImg.files && fImg.files[0]) {
+    readImage(fImg.files[0], function (data) { pendingImg = data; });
+  }
+};
+
+document.getElementById('fSave').onclick = function () {
+  var name = fName.value.trim();
+  var price = fPrice.value.trim();
+  if (name === '') { fName.focus(); return; }
+  products.push({ name: name, price: price || 'اسأل على السعر', img: pendingImg });
+  save();
+  render();
+  closeForm();
+};
+
+document.getElementById('fCancel').onclick = closeForm;
+
+editBtn.onclick = function () {
+  var on = wrap.classList.toggle('edit');
+  editBtn.classList.toggle('on', on);
+  editBtn.textContent = on ? 'خلصت التعديل' : 'تعديل الصفحة';
+};
+
+render();
+</script>
 </body>
 </html>
